@@ -1,0 +1,159 @@
+{
+  "chapter": 35,
+  "title": "Clinical Trial Operations Assistant",
+  "concept": "Agentic AI Foundations and MCP Interaction",
+  "domain": "Clinical Research Operations",
+  "policy": "Use synthetic trial data no autonomous clinical decisions keep actions assistive and reviewable.",
+  "entities": [
+    "Study",
+    "site",
+    "visit",
+    "protocol version",
+    "task",
+    "deviation"
+  ],
+  "capabilities": [
+    {
+      "name": "study_protocol_retrieval",
+      "description": "Study protocol retrieval",
+      "server": "primary"
+    },
+    {
+      "name": "visit_schedule_lookup",
+      "description": "visit schedule lookup",
+      "server": "primary"
+    },
+    {
+      "name": "task_draft",
+      "description": "task draft",
+      "server": "primary"
+    },
+    {
+      "name": "deviation_flag",
+      "description": "deviation flag",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "clinical_trial-review",
+  "records": [
+    {
+      "id": "5b9e122a-9362-42cf-9743-e1edb74116ca",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Study / synthetic alpha",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic protocol study",
+        "site": "Demo site A",
+        "protocol_version": "1.2",
+        "scheduled_day": 14,
+        "window_days": 2
+      }
+    },
+    {
+      "id": "6d732a65-112c-4c46-9c21-4430f0eba24e",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Study / synthetic beta",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic protocol study",
+        "site": "Demo site A",
+        "protocol_version": "1.2",
+        "scheduled_day": 14,
+        "window_days": 2
+      }
+    },
+    {
+      "id": "484475a6-f68a-4bdc-adcc-07281debbf62",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Study / synthetic alpha",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic protocol study",
+        "site": "Demo site A",
+        "protocol_version": "1.2",
+        "scheduled_day": 14,
+        "window_days": 2
+      }
+    },
+    {
+      "id": "574bad4c-f3bf-413e-afbc-8094886f350f",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Study / synthetic beta",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic protocol study",
+        "site": "Demo site A",
+        "protocol_version": "1.2",
+        "scheduled_day": 14,
+        "window_days": 2
+      }
+    }
+  ],
+  "example_parameters": {
+    "visit_day": 14
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "visit_day": {
+        "type": "integer",
+        "default": 14,
+        "minimum": 1,
+        "maximum": 90
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "study": {
+        "type": "string"
+      },
+      "site": {
+        "type": "string"
+      },
+      "protocol_version": {
+        "type": "string"
+      },
+      "scheduled_day": {
+        "type": "integer"
+      },
+      "window_days": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "study",
+      "site",
+      "protocol_version",
+      "scheduled_day",
+      "window_days"
+    ]
+  },
+  "ui_port": 5208,
+  "api_port": 8035,
+  "accent": "#745381",
+  "personas": [
+    "Research coordinator",
+    "principal investigator",
+    "study monitor"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

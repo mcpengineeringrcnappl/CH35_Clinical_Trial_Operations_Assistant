@@ -1,0 +1,17 @@
+
+> mcp-ch35-clinical-trial-operations-assistant@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-AZElLk
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 136ms
+ ✓ src/learning.test.tsx (10 tests) 375ms
+   ✓ Chapter learning requirements (10)
+     ✓ scores all answers and resets 354ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:30:08
+   Duration  1.26s (environment 44%, tests 25%, transform 17%, setup 9%, import 6%)
+
